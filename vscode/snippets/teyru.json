@@ -381,5 +381,38 @@
       "spring.profiles.active=${4:prod}"
     ],
     "description": "application.properties keys the web layer reads"
+  },
+  "Test class": {
+    "prefix": "testclass",
+    "body": [
+      "class ${1:Subject}Test {",
+      "\t@Test",
+      "\tpublic void ${2:doesTheThing}() {",
+      "\t\tAssert.assertEquals(${3:expected}, ${4:actual})",
+      "\t}",
+      "}"
+    ],
+    "description": "A test class in the shape the testing standard asks for (one behaviour per method)"
+  },
+  "Test method": {
+    "prefix": "test",
+    "body": [
+      "@Test",
+      "public void ${1:doesTheThing}() {",
+      "\t$0",
+      "}"
+    ],
+    "description": "A @Test method"
+  },
+  "Disabled test": {
+    "prefix": "testdisabled",
+    "body": [
+      "@Test",
+      "@Disabled(\"${1:reason}\")",
+      "public void ${2:doesTheThing}() {",
+      "\t$0",
+      "}"
+    ],
+    "description": "A @Test that is skipped, with the reason the runner prints"
   }
 }
