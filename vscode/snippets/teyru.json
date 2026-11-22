@@ -414,5 +414,35 @@
       "}"
     ],
     "description": "A @Test that is skipped, with the reason the runner prints"
+  },
+  "Test fixture": {
+    "prefix": "testfixture",
+    "body": [
+      "@BeforeEach",
+      "public void setUp() {",
+      "\t$0",
+      "}"
+    ],
+    "description": "A @BeforeEach method, run before every test in the class"
+  },
+  "Table-driven test": {
+    "prefix": "testtable",
+    "body": [
+      "/* Rows are the cases and the message names the row: a failure without one",
+      "   leaves the reader guessing which input broke. */",
+      "String[] inputs = {${1:\"a\", \"b\"}}",
+      "String[] expected = {${2:\"A\", \"B\"}}",
+      "for (int i = 0 : i < inputs.length : i++) {",
+      "\tAssert.assertEquals(expected[i], inputs[i].toUpperCase(), \"row \" + i + \": \" + inputs[i])",
+      "}"
+    ],
+    "description": "A table-driven test loop using Assert's message overload"
+  },
+  "Assert arrays": {
+    "prefix": "assertarrays",
+    "body": [
+      "Assert.assertArrayEquals(${1:expected}, ${2:actual}, \"${3:what}\")"
+    ],
+    "description": "Element-wise array comparison (the Object overload would print a reference)"
   }
 }
