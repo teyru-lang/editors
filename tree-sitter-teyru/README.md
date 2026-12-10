@@ -145,8 +145,8 @@ The parser never reports an error for these; the tree is simply not the one
 the compiler would build.  A grammar that used a `line_break` token could
 resolve them, at the cost of having to mention the token everywhere.
 
-The corpus has grown since — 185 files at the last count, the standard library
-included — and it has not been re-checked against the parser, so read that 86
+The corpus has grown since — 456 files (tests/programs plus lib) at the last
+count — and it has not been re-checked against the parser, so read that 86
 as a snapshot rather than a claim about the current tree.
 
 Other deliberate looseness:
@@ -159,7 +159,7 @@ Other deliberate looseness:
 ## Tests
 
 ```sh
-tree-sitter test          # 15 files, 60 tests, all passing
+tree-sitter test          # 15 files, 120 tests, all passing
 tree-sitter parse FILE    # print the tree for a file
 ```
 

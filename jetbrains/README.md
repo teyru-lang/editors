@@ -8,8 +8,9 @@ ships with the language.
   and indentation rules of `textmate/language-configuration.json`.
 - Syntax highlighting comes from `textmate/teyru.tmLanguage.json`, the same
   grammar the VS Code extension uses.
-- Nothing else: the Teyru compiler has no language server, so there is no
-  completion, go-to-definition, rename, formatting or diagnostics here.
+- Nothing else: the compiler's `teyru lsp` offers diagnostics and same-file
+  go-to-definition, but this plugin does not wire up a language-server client,
+  and there is no completion, rename, hover or formatting here.
 
 ## Layout
 

@@ -33,11 +33,14 @@ Teyru source files use the `.teyru` extension.
 
 ## What this extension does not do
 
-- **No language server.** There is no completion, go-to-definition, rename,
-  hover, formatting or refactoring.
-- **No in-editor diagnostics.** The Teyru compiler is a command-line program;
-  this extension does not run it. Errors such as `TY-SYN-0001` are shown by
-  the compiler, not by the editor.
+- **No language-server client.** The compiler ships `teyru lsp` (diagnostics and
+  same-file go-to-definition) as a separate stdin/stdout server; this extension
+  does not run it or speak LSP, so there is no completion, go-to-definition,
+  rename, hover, formatting or refactoring from inside VS Code through this
+  extension.
+- **No in-editor diagnostics from this extension.** Errors such as `TY-SYN-0001`
+  are shown by the compiler (or by an editor client wired to `teyru lsp`), not
+  by this TextMate/snippets extension.
 - **No semantic highlighting.** Everything above is the TextMate grammar, so it
   is lexical only: the editor cannot tell a type name from a variable name, and
   a word that is only contextually a keyword (`record`, `when`, `field`, …) is

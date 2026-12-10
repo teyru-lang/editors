@@ -46,7 +46,7 @@ and comment queries under `zed/languages/teyru/`.
 
 `jetbrains/` is an IntelliJ Platform plugin: `.teyru` files open as Teyru files
 and are highlighted with the TextMate grammar of the VS Code extension. It needs
-JDK 21, and from that directory:
+JDK 25 (IntelliJ Platform 2026.2 ships Java 25 class files), and from that directory:
 
 ```sh
 cd jetbrains
@@ -67,15 +67,16 @@ it from Neovim, from Helix and from the `tree-sitter` CLI, what it covers, and
 the three shapes of Teyru source it deliberately reads differently from the
 compiler.
 
-## No language server yet
+## Language server
 
-There is no language server for Teyru: the compiler has no LSP as of now, which
-is why none of the editors above offers completion, go-to-definition, rename,
-hover, formatting, refactoring or diagnostics. What they offer is highlighting
-from a grammar -- TextMate in VS Code and in the JetBrains IDEs, tree-sitter in
-Zed as well as in Neovim and Helix -- plus whatever the editor can do with that:
-bracket matching, code folding, comments and snippets. `zed/` is where a Teyru
-LSP would be wired up once there is one.
+The compiler ships a language server, `teyru lsp` (stdin/stdout): `TY-*`
+diagnostics and go-to-definition within the open file. It offers no completion,
+hover, rename, formatting or refactoring, and none of the editor packages above
+wires it up -- what they offer is highlighting from a grammar -- TextMate in
+VS Code and in the JetBrains IDEs, tree-sitter in Zed as well as in Neovim and
+Helix -- plus whatever the editor can do with that: bracket matching, code
+folding, comments and snippets. `zed/` is where a Teyru LSP client would be
+wired up.
 
 ## License
 
