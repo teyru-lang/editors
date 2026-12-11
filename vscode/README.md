@@ -9,8 +9,10 @@ Teyru source files use the `.teyru` extension.
 
 - **Syntax highlighting** for the whole language as *this* compiler accepts it,
   not as Java accepts it:
-  - no semicolons anywhere (a `;` is shown as an error, because the lexer
-    rejects it with `TY-SYN-0001`)
+  - canonical style omits semicolons: the grammar scopes `;` as
+    `invalid.illegal.semicolon`, flagging it as non-canonical style — but
+    the language accepts it, treating a semicolon like a newline terminator
+    and ignoring it (`TY-SYN-0001` is no longer produced)
   - the colon forms: `for (init : cond : update)`, `for ( : : )`, `for (x : xs)`,
     and the lone `:` that separates enum constants from enum members
   - native properties, including the `get` / `set` accessors and the `field` /
@@ -38,7 +40,7 @@ Teyru source files use the `.teyru` extension.
   does not run it or speak LSP, so there is no completion, go-to-definition,
   rename, hover, formatting or refactoring from inside VS Code through this
   extension.
-- **No in-editor diagnostics from this extension.** Errors such as `TY-SYN-0001`
+- **No in-editor diagnostics from this extension.** Errors such as `TY-SYN-0006`
   are shown by the compiler (or by an editor client wired to `teyru lsp`), not
   by this TextMate/snippets extension.
 - **No semantic highlighting.** Everything above is the TextMate grammar, so it
