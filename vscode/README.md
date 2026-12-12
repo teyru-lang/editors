@@ -9,10 +9,8 @@ Teyru source files use the `.teyru` extension.
 
 - **Syntax highlighting** for the whole language as *this* compiler accepts it,
   not as Java accepts it:
-  - canonical style omits semicolons: the grammar scopes `;` as
-    `invalid.illegal.semicolon`, flagging it as non-canonical style — but
-    the language accepts it, treating a semicolon like a newline terminator
-    and ignoring it (`TY-SYN-0001` is no longer produced)
+  - optional semicolons are statement terminators, not syntax errors;
+    canonical Teyru style omits them
   - the colon forms: `for (init : cond : update)`, `for ( : : )`, `for (x : xs)`,
     and the lone `:` that separates enum constants from enum members
   - native properties, including the `get` / `set` accessors and the `field` /
@@ -97,17 +95,17 @@ From this directory:
 npx --yes @vscode/vsce package
 ```
 
-That writes `teyru-0.1.0.vsix` here. To keep the repository clean, write it
+That writes `teyru-0.1.1.vsix` here. To keep the repository clean, write it
 somewhere else instead:
 
 ```sh
-npx --yes @vscode/vsce package --out /tmp/teyru-0.1.0.vsix
+npx --yes @vscode/vsce package --out /tmp/teyru-0.1.1.vsix
 ```
 
 ## Install
 
 ```sh
-code --install-extension teyru-0.1.0.vsix
+code --install-extension teyru-0.1.1.vsix
 ```
 
 Then open any `.teyru` file. If a file is already open, run

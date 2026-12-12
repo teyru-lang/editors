@@ -1,9 +1,10 @@
 # Teyru editors
 
 Editor support and the tree-sitter grammar for Teyru, the Java-shaped language
-whose compiler turns `.teyru` source files into native binaries. The compiler,
-its documentation and its standard library live in
-[teyru-lang/Teyru](https://github.com/teyru-lang/Teyru).
+whose compiler turns `.teyru` source files into native binaries. The compiler
+and its standard library live in [teyru-lang/Teyru](https://github.com/teyru-lang/Teyru).
+The [language reference](https://docs.teyru.dev/en/docs/language) lives in
+[teyru-lang/docs](https://github.com/teyru-lang/docs).
 
 ```
 vscode/             VS Code extension: TextMate grammar and snippets
@@ -21,8 +22,8 @@ project's compiler accepts it, bracket and comment behaviour, and snippets for
 the declarations. From that directory:
 
 ```sh
-npx --yes @vscode/vsce package --out /tmp/teyru-0.1.0.vsix
-code --install-extension /tmp/teyru-0.1.0.vsix
+npx --yes @vscode/vsce package --out /tmp/teyru-0.1.1.vsix
+code --install-extension /tmp/teyru-0.1.1.vsix
 ```
 
 It is not on the Marketplace. `vscode/README.md` says what the grammar covers
@@ -69,14 +70,10 @@ compiler.
 
 ## Language server
 
-The compiler ships a language server, `teyru lsp` (stdin/stdout): `TY-*`
-diagnostics and go-to-definition within the open file. It offers no completion,
-hover, rename, formatting or refactoring, and none of the editor packages above
-wires it up -- what they offer is highlighting from a grammar -- TextMate in
-VS Code and in the JetBrains IDEs, tree-sitter in Zed as well as in Neovim and
-Helix -- plus whatever the editor can do with that: bracket matching, code
-folding, comments and snippets. `zed/` is where a Teyru LSP client would be
-wired up.
+The Zed extension starts `teyru lsp` over stdin/stdout for `TY-*` diagnostics
+and go-to-definition in the open file. Install the compiler on the worktree's
+`PATH` and check `teyru version` there. The extension downloads no binaries.
+VS Code and JetBrains still use TextMate without an LSP client.
 
 ## License
 

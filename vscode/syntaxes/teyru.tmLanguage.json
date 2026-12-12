@@ -834,7 +834,7 @@
     },
     "punctuation-semicolon": {
       "match": ";",
-      "name": "invalid.illegal.semicolon.teyru"
+      "name": "punctuation.terminator.statement.teyru"
     },
     "braces": {
       "begin": "\\{",

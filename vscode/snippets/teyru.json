@@ -6,7 +6,7 @@
       "\t$0",
       "}"
     ],
-    "description": "Class declaration (no semicolons anywhere in Teyru)"
+    "description": "Class declaration in canonical Teyru style"
   },
   "Interface": {
     "prefix": "interface",

@@ -2,7 +2,7 @@
   "name": "teyru",
   "displayName": "Teyru",
   "description": "Teyru language support: TextMate syntax highlighting and snippets for .teyru source files.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "LangYa466",
   "license": "GPL-2.0-only",
   "engines": {

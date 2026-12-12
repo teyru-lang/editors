@@ -2,7 +2,7 @@
   "name": "teyru",
   "displayName": "Teyru",
   "description": "The Teyru grammar, for the TextMate engine of the JetBrains IDEs.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "contributes": {
     "languages": [
       {

@@ -1,18 +1,16 @@
 id = "teyru"
 name = "Teyru"
-version = "0.1.0"
+version = "0.1.1"
 schema_version = 1
 authors = ["LangYa466 <langya466@gmail.com>"]
-description = "Teyru support: syntax highlighting, brackets, outline and comments for .teyru source files."
+description = "Teyru highlighting, diagnostics and go-to-definition with the installed compiler."
 repository = "https://github.com/teyru-lang/editors"
 
-# The grammar lives in this repository, in `tree-sitter-teyru/`; `path` is what
-# points Zed at the subdirectory.  The revision is the commit the queries under
-# `languages/teyru/` were written against.
-#
-# There is no `[language_servers]` table: the Teyru compiler has no language
-# server yet, so there is nothing for Zed to start.
+[language_servers.teyru]
+name = "Teyru"
+languages = ["Teyru"]
+
 [grammars.teyru]
 repository = "https://github.com/teyru-lang/editors"
-rev = "d3b2f1df92c842e09574b848e76f901e4d4aa57a"
+rev = "d8608abcb71517cc39d136a44dfbb80e7b3d6f8c"
 path = "tree-sitter-teyru"
